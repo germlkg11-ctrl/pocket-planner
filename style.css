@@ -1,0 +1,203 @@
+/* ===== Custom properties ===== */
+:root {
+  --color-bg: #eef3f8;
+  --color-text: #333333;
+  --color-primary: #00509e;
+  --color-primary-dark: #003366;
+  --color-card: #ffffff;
+  --color-border: #d5dde5;
+  --color-muted: #555555;
+  --color-badge: #b3261e;
+}
+
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== Header ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #003366, #00509e);
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 10px;
+  background: #ffffff;
+  color: #000000;
+  padding: 10px 15px;
+  border: 2px solid #000000;
+  border-radius: 5px;
+  font-weight: bold;
+  z-index: 9999;
+}
+
+.skip-link:focus {
+  left: 10px;
+}
+
+nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+nav a {
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  text-decoration: underline;
+}
+
+/* ===== Layout ===== */
+main {
+  padding: 20px;
+}
+
+main > section {
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+/* ===== Hero (phone: one column) ===== */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.hero-text p {
+  margin-bottom: 18px;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-top: 8px;
+}
+
+/* ===== Buttons ===== */
+.button {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--color-primary-dark);
+}
+
+#signup p {
+  margin-bottom: 15px;
+}
+
+/* ===== Feature cards (phone: one column) ===== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.feature {
+  position: relative;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.feature h3 {
+  color: var(--color-primary-dark);
+  margin-bottom: 8px;
+  padding-right: 60px; /* room for the badge */
+}
+
+.feature .tags {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: var(--color-badge);
+  color: #ffffff;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* ===== Footer ===== */
+footer {
+  padding: 20px;
+  text-align: center;
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ===== Mobile first: min-width blocks, small to large, at the end ===== */
+@media (min-width: 700px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .feature-grid {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
